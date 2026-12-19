@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Her Moodboard</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#fff7f9;color:#33151f}
+header{background:#f8c8d8;padding:28px 18px;text-align:center}
+h1{margin:0;font-size:32px}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:14px}
+button{border:0;border-radius:999px;padding:10px 16px;background:#fff;box-shadow:0 2px 8px #0002;white-space:nowrap}
+button.active{background:#d6336c;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;padding:14px}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 4px 14px #0001}
+.badge{background:#d6336c;color:#fff;padding:4px 8px;border-radius:999px;font-size:12px}
+.price{font-size:20px;font-weight:bold;color:#d6336c}
+.old{text-decoration:line-through;color:#888}
+.order{display:block;text-align:center;background:#25D366;color:#fff;text-decoration:none;padding:11px;border-radius:12px;margin-top:12px;font-weight:bold}
+small{color:#666}
+</style>
+</head>
+<body>
+<header>
+<h1>Her Moodboard</h1>
+<p>Handmade scrubs, soaps & body butters</p>
+</header>
+<div class="filters" id="filters"></div>
+<div class="grid" id="grid"></div>
+<script>
+const WHATSAPP = "2347026809140";
+const products = [
+{category:"Scrubs",name:"Sugar Rush Polish",size:"150g",price:2999,note:"Clear and sweet"},
+{category:"Scrubs",name:"Midnight Espresso Scrub",size:"150g",price:3999,note:"Premium coffee scrub"},
+{category:"Scrubs",name:"Golden Goodness Scrub",size:"150g",price:3666,note:"Turmeric and honey glow"},
+{category:"Scrubs",name:"Brown Sugar Babe Scrub",size:"150g",price:2999},
+{category:"Scrubs",name:"Black Velvet Detox",size:"150g",price:2999,note:"Charcoal detox"},
+{category:"Soaps",name:"African Black Soap",size:"150g tub",price:1999,litrePrice:11994,note:"Comes in a tub"},
+{category:"Soaps",name:"Lux Whitening Black Soap",size:"150g tub",price:2999,litrePrice:17994,note:"Comes in a tub"},
+{category:"Soaps",name:"Lux Whitening Black Soap",size:"250g tub",price:7999,note:"Comes in a tub"},
+{category:"Soaps",name:"Oatmeal & Honey Soap",size:"150g tub",price:2999,litrePrice:17994,note:"For sensitive / eczema-prone skin. Comes in a tub"},
+{category:"Soaps",name:"Heavy Moisturizing Soap",size:"150g tub",price:3888,litrePrice:23328,note:"Comes in a tub"},
+{category:"Soaps",name:"Co-Hydrating Soap",size:"150g tub",price:2888,litrePrice:17328,note:"For very sensitive skin. Comes in a tub"},
+{category:"Body Butters",name:"Golden Shea Cloud",size:"150g",price:3999},
+{category:"Body Butters",name:"Cocoa Kiss",size:"250g",price:4999,note:"Cocoa butter"},
+{category:"Body Butters",name:"Mango Silk Melt",size:"150g",price:3999},
+{category:"Body Butters",name:"Kokum Dew Whip",size:"150g",price:3999},
+{category:"Body Butters",name:"Aloe Calm Cream",size:"150g",price:3999},
+{category:"Body Butters",name:"Whipped Vanilla Ceramide Butter",size:"250g",price:5999,oldPrice:6999,badge:"Best Seller",note:"Barrier repair with ceramide, hyaluronic acid, glycerin, honey and aloe vera"}
+];
+const grid=document.getElementById("grid");
+const filters=document.getElementById("filters");
+function show(cat="All"){
+grid.innerHTML="";
+products.filter(p=>cat==="All"||p.category===cat).forEach(p=>{
+const msg=encodeURIComponent("Hello, I want to order "+p.name+" ("+p.size+") - ₦"+p.price.toLocaleString());
+grid.innerHTML+='<div class="card">'+(p.badge?'<span class="badge">'+p.badge+'</span>':"")+'<h3>'+p.name+'</h3><small>'+p.category+' • '+p.size+'</small><p>'+(p.note||"")+'</p>'+(p.oldPrice?'<div class="old">₦'+p.oldPrice.toLocaleString()+'</div>':"")+'<div class="price">₦'+p.price.toLocaleString()+'</div>'+(p.litrePrice?'<small>1 litre: ₦'+p.litrePrice.toLocaleString()+'</small>':"")+'<a class="order" href="https://wa.me/'+WHATSAPP+'?text='+msg+'">Order on WhatsApp</a></div>';
+});
+}
+["All","Scrubs","Soaps","Body Butters"].forEach(cat=>{
+const b=document.createElement("button");
+b.textContent=cat;
+if(cat==="All")b.classList.add("active");
+b.onclick=()=>{document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("active"));b.classList.add("active");show(cat);};
+filters.appendChild(b);
+});
+show();
+</script>
+</body>
+</html>
